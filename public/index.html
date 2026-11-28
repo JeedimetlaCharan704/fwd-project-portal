@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack & Frontend Web Development (FWD) Submissions (3rd Year CSE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-emerald-500/20 border border-emerald-400/30 rounded-xl text-emerald-300">
+          <i data-lucide="globe" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Full-Stack & Frontend Web Dev Submissions</h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 rounded-full">FWD 3rd Year</span>
+          </div>
+          <p class="text-xs text-slate-300">Aurora Higher Education and Research Academy &bull; Dept. of CSE-DS &bull; 25 Students Target</p>
+        </div>
+      </div>
+      
+      <!-- 25 Students Target & Export -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur border border-white/15 px-3.5 py-1.5 rounded-xl">
+          <div class="text-right">
+            <div class="text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Class Target</div>
+            <div class="text-xs font-bold text-white"><span id="headerCount">1</span> / 25 Students</div>
+          </div>
+          <div class="flex flex-col gap-1 items-end">
+            <div class="w-20 bg-white/20 rounded-full h-2 overflow-hidden">
+              <div id="progressBar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 4%"></div>
+            </div>
+            <span id="remainingText" class="text-[10px] font-medium text-emerald-200">24 remaining</span>
+          </div>
+        </div>
+
+        <button onclick="exportToCSV()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-2 rounded-xl border border-emerald-400/40 flex items-center gap-1.5 transition shadow">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[65px] z-20">
+    <div class="max-w-6xl mx-auto px-4 flex gap-4">
+      <button id="tabFeedBtn" onclick="switchTab('feed')"
+        class="py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-emerald-600 text-emerald-600 flex items-center gap-2 transition">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        <span>All FWD Submissions (<span id="tabCount">1 / 25</span>)</span>
+      </button>
+      <button id="tabSubmitBtn" onclick="switchTab('submit')"
+        class="py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition">
+        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+        <span>Submit FWD Project</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-1">
+
+    <!-- TAB 1: ALL SUBMISSIONS -->
+    <div id="tabFeed" class="space-y-4">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+        <input type="text" id="searchInput" placeholder="Search by student name, roll number, project title, or tech stack..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm transition">
+      </div>
+
+      <div id="submissionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 p-6">
+        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="inbox" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-bold text-slate-800">No Submissions Found</h3>
+        <p class="text-xs text-slate-500 mt-1">Be the first to submit your Full-Stack Web Development project!</p>
+        <button onclick="switchTab('submit')" class="mt-3 px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow">
+          Submit Now
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 2: SUBMIT FORM -->
+    <div id="tabSubmit" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+        <div class="mb-5 pb-3 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">FWD Project & Demo Submission</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Submit your web application links, GitHub code, and attached reports</p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100">
+            Target: 25 Students
+          </span>
+        </div>
+
+        <form id="submissionForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name <span class="text-rose-500">*</span></label>
+              <input type="text" id="studentName" required placeholder="e.g. Jeedimetla Charan"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Roll Number <span class="text-rose-500">*</span></label>
+              <input type="text" id="rollNo" required placeholder="e.g. 241U1R3026"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Branch / Group</label>
+              <input type="text" id="branch" placeholder="e.g. CSE-DS (LG09)" value="CSE-DS (LG09)"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Teammates (if any)</label>
+              <input type="text" id="teamMembers" placeholder="e.g. Rakesh Jakkula (214U1R3020)"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Project Title <span class="text-rose-500">*</span></label>
+            <input type="text" id="projectTitle" required placeholder="e.g. AegisPilot: Autonomous Web Terminal with Invariant Guardrails"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tech Stack & Frameworks</label>
+            <input type="text" id="domain" placeholder="e.g. React, Next.js, Node.js, Tailwind CSS, Vercel Edge, WebGL"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Project Abstract & Features</label>
+            <textarea id="abstractText" rows="3" placeholder="Provide a brief summary of architecture, state management, API integration, and features..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Live Web App / Deployed Link <span class="text-rose-500">*</span></label>
+              <input type="url" id="projectLink" required placeholder="https://aegis-terminal-vercel.vercel.app"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Repository Link</label>
+              <input type="url" id="githubLink" placeholder="https://github.com/JeedimetlaCharan704/aegispilot-terminal"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Attach Project Report / PPT (PDF, DOCX, PPTX &bull; Max 10MB)</label>
+            <div class="mt-1 flex justify-center px-4 pt-4 pb-4 border-2 border-slate-300 border-dashed rounded-xl hover:border-emerald-400 bg-slate-50 transition">
+              <div class="space-y-1 text-center">
+                <i data-lucide="upload-cloud" class="mx-auto h-7 w-7 text-slate-400"></i>
+                <div class="flex text-xs text-slate-600 justify-center">
+                  <label for="fileUpload" class="relative cursor-pointer bg-white rounded-md font-semibold text-emerald-600 hover:text-emerald-500 px-2 py-0.5 border border-slate-200">
+                    <span>Select Document</span>
+                    <input id="fileUpload" name="fileUpload" type="file" class="sr-only" accept=".pdf,.doc,.docx,.ppt,.pptx">
+                  </label>
+                </div>
+                <p id="fileNamePreview" class="text-xs text-slate-500 font-medium">No document selected</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn"
+            class="w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Submit FWD Web Project</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    <p>Aurora Higher Education and Research Academy &bull; Department of CSE-DS &bull; Full-Stack & Frontend Web Dev Submissions</p>
+  </footer>
+
+  <script>
+    let allSubmissions = [];
+    let selectedFileBase64 = null;
+    let selectedFileName = null;
+
+    document.getElementById('fileUpload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.size > 10 * 1024 * 1024) {
+          alert('File exceeds 10MB limit.');
+          this.value = '';
+          return;
+        }
+        selectedFileName = file.name;
+        document.getElementById('fileNamePreview').textContent = 'Selected: ' + file.name;
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          selectedFileBase64 = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    async function loadSubmissions() {
+      try {
+        const res = await fetch('/api/submissions');
+        const data = await res.json();
+        if (data && data.submissions) {
+          allSubmissions = data.submissions;
+          renderFeed(allSubmissions);
+          updateCounters(allSubmissions.length);
+        }
+      } catch (err) {
+        console.error('Failed to load submissions:', err);
+      }
+    }
+
+    function updateCounters(count) {
+      const target = 25;
+      document.getElementById('headerCount').textContent = count;
+      document.getElementById('tabCount').textContent = `${count} / ${target}`;
+      const pct = Math.min(100, Math.round((count / target) * 100));
+      document.getElementById('progressBar').style.width = pct + '%';
+      const rem = Math.max(0, target - count);
+      document.getElementById('remainingText').textContent = rem === 0 ? 'Goal Completed!' : `${rem} remaining`;
+    }
+
+    function renderFeed(list) {
+      const grid = document.getElementById('submissionsGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      if (!list || list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.forEach(sub => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between';
+        
+        const dateStr = sub.submittedAt ? new Date(sub.submittedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Nov 2026';
+        
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                ${sub.rollNo || 'ROLL'} &bull; ${sub.branch || 'CSE-DS'}
+              </span>
+              <span class="text-[11px] text-slate-400 font-medium">${dateStr}</span>
+            </div>
+            
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1">
+              ${sub.projectTitle}
+            </h3>
+
+            <p class="text-xs font-semibold text-slate-700 mb-2">
+              By: ${sub.studentName} ${sub.teamMembers ? `<span class="text-slate-500 font-normal">| Team: ${sub.teamMembers}</span>` : ''}
+            </p>
+
+            ${sub.domain ? `
+              <div class="mb-2">
+                <span class="inline-block px-2 py-0.5 text-[10px] font-semibold bg-teal-50 text-teal-700 border border-teal-100 rounded-md">
+                  ${sub.domain}
+                </span>
+              </div>
+            ` : ''}
+
+            <p class="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+              ${sub.abstractText || 'No description provided.'}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            ${sub.projectLink ? `
+              <a href="${sub.projectLink}" target="_blank" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-200 flex items-center gap-1 transition">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Live Web App</span>
+              </a>
+            ` : ''}
+
+            ${sub.githubLink ? `
+              <a href="${sub.githubLink}" target="_blank" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 flex items-center gap-1 transition">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>GitHub Code</span>
+              </a>
+            ` : ''}
+
+            ${sub.fileUrl ? `
+              <a href="${sub.fileUrl}" target="_blank" download class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>${sub.fileName || 'Report'}</span>
+              </a>
+            ` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = allSubmissions.filter(s => 
+        (s.studentName && s.studentName.toLowerCase().includes(q)) ||
+        (s.rollNo && s.rollNo.toLowerCase().includes(q)) ||
+        (s.projectTitle && s.projectTitle.toLowerCase().includes(q)) ||
+        (s.domain && s.domain.toLowerCase().includes(q))
+      );
+      renderFeed(filtered);
+    });
+
+    document.getElementById('submissionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = 'Submitting...';
+
+      const payload = {
+        studentName: document.getElementById('studentName').value,
+        rollNo: document.getElementById('rollNo').value,
+        branch: document.getElementById('branch').value,
+        teamMembers: document.getElementById('teamMembers').value,
+        projectTitle: document.getElementById('projectTitle').value,
+        domain: document.getElementById('domain').value,
+        abstractText: document.getElementById('abstractText').value,
+        projectLink: document.getElementById('projectLink').value,
+        githubLink: document.getElementById('githubLink').value,
+        fileData: selectedFileBase64,
+        fileName: selectedFileName
+      };
+
+      try {
+        const res = await fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.success) {
+          alert('Submission successful!');
+          document.getElementById('submissionForm').reset();
+          selectedFileBase64 = null;
+          selectedFileName = null;
+          document.getElementById('fileNamePreview').textContent = 'No document selected';
+          switchTab('feed');
+          loadSubmissions();
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (err) {
+        alert('Submission failed. Check network connection.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Submit FWD Web Project</span>';
+        lucide.createIcons();
+      }
+    });
+
+    function switchTab(tab) {
+      if (tab === 'feed') {
+        document.getElementById('tabFeed').classList.remove('hidden');
+        document.getElementById('tabSubmit').classList.add('hidden');
+        document.getElementById('tabFeedBtn').className = 'py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-emerald-600 text-emerald-600 flex items-center gap-2 transition';
+        document.getElementById('tabSubmitBtn').className = 'py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
+      } else {
+        document.getElementById('tabFeed').classList.add('hidden');
+        document.getElementById('tabSubmit').classList.remove('hidden');
+        document.getElementById('tabFeedBtn').className = 'py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
+        document.getElementById('tabSubmitBtn').className = 'py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-emerald-600 text-emerald-600 flex items-center gap-2 transition';
+      }
+    }
+
+    function exportToCSV() {
+      if (!allSubmissions.length) {
+        alert('No submissions available to export.');
+        return;
+      }
+      let csv = 'Roll Number,Student Name,Branch,Team Members,Project Title,Tech Stack,Live App,GitHub Repo,Report File,Submitted At\n';
+      allSubmissions.forEach(s => {
+        csv += `"${s.rollNo || ''}","${s.studentName || ''}","${s.branch || ''}","${s.teamMembers || ''}","${(s.projectTitle || '').replace(/"/g, '""')}","${s.domain || ''}","${s.projectLink || ''}","${s.githubLink || ''}","${s.fileName || ''}","${s.submittedAt || ''}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `FWD_Project_Submissions_Class_3rdYear_${Date.now()}.csv`;
+      a.click();
+    }
+
+    loadSubmissions();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

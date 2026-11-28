@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/submit", "destination": "/api/submit.js" },
+    { "source": "/api/submissions", "destination": "/api/submissions.js" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "fwd-project-portal",
+  "version": "1.0.0",
+  "description": "Full-Stack & Frontend Web Development (FWD) Project Submissions Portal (3rd Year CSE)",
+  "scripts": {
+    "start": "serve public"
+  },
+  "dependencies": {}
+}
