@@ -311,9 +311,16 @@
             ` : ''}
 
             ${sub.fileUrl ? `
-              <a href="${sub.fileUrl}" target="_blank" download class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 transition">
+              <a href="${sub.fileUrl}" target="_blank" download class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-200 flex items-center gap-1 transition">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                <span>PDF Report</span>
+              </a>
+            ` : ''}
+
+            ${sub.docxUrl ? `
+              <a href="${sub.docxUrl}" target="_blank" download class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-2.5 py-1.5 rounded-lg border border-blue-200 flex items-center gap-1 transition">
                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                <span>${sub.fileName || 'Report'}</span>
+                <span>DOCX Report</span>
               </a>
             ` : ''}
           </div>
