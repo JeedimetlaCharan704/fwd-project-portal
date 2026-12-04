@@ -25,22 +25,22 @@
             <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Full-Stack & Frontend Web Dev Submissions</h1>
             <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 rounded-full">FWD 3rd Year</span>
           </div>
-          <p class="text-xs text-slate-300">Aurora Higher Education and Research Academy &bull; Dept. of CSE-DS &bull; 25 Students Target</p>
+          <p class="text-xs text-slate-300">Aurora Higher Education and Research Academy &bull; Dept. of CSE-DS &bull; 10 Learning Groups (LG) Target</p>
         </div>
       </div>
       
-      <!-- 25 Students Target & Export -->
+      <!-- 10 LG Target & Export -->
       <div class="flex items-center gap-2.5">
         <div class="flex items-center gap-3 bg-white/10 backdrop-blur border border-white/15 px-3.5 py-1.5 rounded-xl">
           <div class="text-right">
-            <div class="text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Class Target</div>
-            <div class="text-xs font-bold text-white"><span id="headerCount">1</span> / 25 Students</div>
+            <div class="text-[10px] text-emerald-200 font-bold uppercase tracking-wider">LG Group Target</div>
+            <div class="text-xs font-bold text-white"><span id="headerCount">1</span> / 10 LG</div>
           </div>
           <div class="flex flex-col gap-1 items-end">
             <div class="w-20 bg-white/20 rounded-full h-2 overflow-hidden">
-              <div id="progressBar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 4%"></div>
+              <div id="progressBar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 10%"></div>
             </div>
-            <span id="remainingText" class="text-[10px] font-medium text-emerald-200">24 remaining</span>
+            <span id="remainingText" class="text-[10px] font-medium text-emerald-200">9 LG remaining</span>
           </div>
         </div>
 
@@ -58,7 +58,7 @@
       <button id="tabFeedBtn" onclick="switchTab('feed')"
         class="py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-emerald-600 text-emerald-600 flex items-center gap-2 transition">
         <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span>All FWD Submissions (<span id="tabCount">1 / 25</span>)</span>
+        <span>All FWD Submissions (<span id="tabCount">1 / 10 LG</span>)</span>
       </button>
       <button id="tabSubmitBtn" onclick="switchTab('submit')"
         class="py-3 px-3 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition">
@@ -104,7 +104,7 @@
             <p class="text-xs text-slate-500 mt-0.5">Submit your web application links, GitHub code, and attached reports</p>
           </div>
           <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100">
-            Target: 25 Students
+            Target: 10 LG
           </span>
         </div>
 
@@ -239,13 +239,13 @@
     }
 
     function updateCounters(count) {
-      const target = 25;
+      const target = 10;
       document.getElementById('headerCount').textContent = count;
-      document.getElementById('tabCount').textContent = `${count} / ${target}`;
+      document.getElementById('tabCount').textContent = `${count} / ${target} LG`;
       const pct = Math.min(100, Math.round((count / target) * 100));
       document.getElementById('progressBar').style.width = pct + '%';
       const rem = Math.max(0, target - count);
-      document.getElementById('remainingText').textContent = rem === 0 ? 'Goal Completed!' : `${rem} remaining`;
+      document.getElementById('remainingText').textContent = rem === 0 ? 'All 10 LG Completed!' : `${rem} LG remaining`;
     }
 
     function renderFeed(list) {
