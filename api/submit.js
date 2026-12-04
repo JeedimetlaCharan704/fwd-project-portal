@@ -20,6 +20,7 @@ module.exports = async (req, res) => {
     const {
       studentName,
       rollNo,
+      lgNumber,
       branch,
       phone,
       teamMembers,
@@ -32,12 +33,16 @@ module.exports = async (req, res) => {
       fileName
     } = body;
 
-    if (!studentName || !rollNo || !projectTitle) {
+    if (!studentName || !rollNo || !lgNumber || !projectTitle) {
       return res.status(400).json({
         success: false,
-        message: 'Name, Roll Number, and Project Title are required.'
+        message: 'Name, Roll Number, LG Number, and Project Title are required.'
       });
     }
+
+    const rawLg = String(lgNumber).trim().toUpperCase();
+    const lgMatch = rawLg.match(/^(?:LG[\s\-_]*)?(\d{1,2})$/);
+    const normalizedLg = lgMatch ? `LG ${lgMatch[1].padStart(2, '0')}` : (rawLg.startsWith('LG') ? rawLg : `LG ${rawLg}`);
 
     if (!GITHUB_TOKEN) {
       return res.status(500).json({
@@ -104,6 +109,7 @@ module.exports = async (req, res) => {
       submittedAt: new Date().toISOString(),
       studentName: studentName.trim(),
       rollNo: rollNo.trim().toUpperCase(),
+      lgNumber: normalizedLg,
       branch: (branch || 'CSE-DS').trim(),
       phone: (phone || '').trim(),
       teamMembers: (teamMembers || '').trim(),
